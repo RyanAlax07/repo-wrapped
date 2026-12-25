@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10101a">
+    <meta name="description" content="Turn a public GitHub repository's year of commits into a shareable recap card.">
+    <title>Repo Wrapped — your year in code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Repo Wrapped home">
+          <span class="brand-mark" aria-hidden="true">r<span>w</span></span>
+          <span>repo<span class="brand-light">wrapped</span></span>
+        </a>
+        <a class="source-link" href="https://github.com/RyanAlax07/repo-wrapped" target="_blank" rel="noreferrer">Open source <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> YOUR REPO, RECAP’D</div>
+          <h1 id="page-title">A year in code.<br><span>Make it a story.</span></h1>
+          <p class="hero-copy">Turn any public GitHub repo into a little end-of-year moment. No sign-in, no token, just the good commits.</p>
+
+          <form id="repo-form" class="search-form">
+            <label class="sr-only" for="repo-input">GitHub repository URL or owner/repository</label>
+            <span class="input-icon" aria-hidden="true">⌕</span>
+            <input id="repo-input" name="repo" type="text" placeholder="github.com/owner/repository" autocomplete="url" required>
+            <label class="sr-only" for="year-select">Year</label>
+            <select id="year-select" name="year" aria-label="Year"></select>
+            <button id="make-card" type="submit"><span>Make my Wrapped</span><span aria-hidden="true">→</span></button>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite">Try a public repo you love. Your recap is generated in your browser.</p>
+          <div class="examples" aria-label="Try an example repository">
+            <span>TRY ONE</span>
+            <button type="button" class="example-chip" data-repo="vercel/next.js">vercel/next.js</button>
+            <button type="button" class="example-chip" data-repo="facebook/react">facebook/react</button>
+            <button type="button" class="example-chip" data-repo="torvalds/linux">torvalds/linux</button>
+          </div>
+        </section>
+
+        <section id="result" class="result" aria-label="Repository year in review" hidden>
+          <div class="result-heading">
+            <div>
+              <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> THE YEAR, COMMITTED</div>
+              <h2 id="result-title">Your repo’s year</h2>
+            </div>
+            <span class="year-badge" id="result-year"></span>
+          </div>
+
+          <article id="story-card" class="story-card" aria-label="Shareable repository recap card">
+            <div class="card-topline"><span class="card-brand"><span class="mini-mark">rw</span> REPO WRAPPED</span><span id="card-year" class="card-year"></span></div>
+            <div class="repo-heading">
+              <div id="repo-avatar" class="repo-avatar" aria-hidden="true">◈</div>
+              <div class="repo-heading-copy"><span class="card-kicker">THE YEAR IN</span><h3 id="card-repo">owner/repository</h3></div>
+              <a id="repo-link" class="repo-external" href="#" target="_blank" rel="noreferrer" aria-label="Open repository on GitHub">↗</a>
+            </div>
+            <div class="big-number"><span id="commit-count">0</span><span class="big-label">commits<br>made it happen</span></div>
+            <div class="stats-grid">
+              <div class="stat-box"><span class="stat-label">BUSIEST MONTH*</span><strong id="busy-month">—</strong></div>
+              <div class="stat-box"><span class="stat-label">STARS</span><strong id="star-count">0</strong></div>
+              <div class="stat-box"><span class="stat-label">FORKS</span><strong id="fork-count">0</strong></div>
+              <div class="stat-box"><span class="stat-label">TOP LANGUAGE</span><strong id="language">—</strong></div>
+            </div>
+            <div class="activity-block">
+              <div class="activity-heading"><span>THE COMMIT RHYTHM</span><span>MONTH BY MONTH</span></div>
+              <div id="activity-chart" class="activity-chart" aria-label="Commit activity sampled by month"></div>
+              <div class="month-labels" aria-hidden="true"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span></div>
+            </div>
+            <div class="card-footer"><span id="card-description">A year of building, one commit at a time.</span><span>MADE WITH ♥ &amp; GIT</span></div>
+          </article>
+          <p class="data-note">*The busiest month and rhythm are based on up to 200 sampled commits (newest and oldest). The total commit count is based on GitHub’s pagination data.</p>
+          <div class="card-actions">
+            <button id="download-card" class="action-primary" type="button"><span aria-hidden="true">↓</span> Download card</button>
+            <button id="copy-link" class="action-secondary" type="button"><span aria-hidden="true">↗</span> Copy share link</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Made for the people behind the projects.</span><span>No login · No tracking · Open source</span></footer>
+    </div>
+  </body>
+</html>
